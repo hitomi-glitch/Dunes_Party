@@ -6,9 +6,9 @@
 <title>🎉 ホスト画面</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
-
+ 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
+ 
   body {
     font-family: 'Outfit', sans-serif;
     min-height: 100vh;
@@ -16,123 +16,91 @@
     color: #fff;
     padding: 24px;
   }
-
+ 
   header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 28px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #1e1e1e;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid #1e1e1e;
   }
-
   header h1 { font-size: 20px; font-weight: 700; }
-  header .badge {
-    background: #f0c040;
-    color: #000;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 99px;
+  .badge {
+    background: #f0c040; color: #000; font-size: 12px;
+    font-weight: 700; padding: 4px 10px; border-radius: 99px;
   }
-
-  .empty {
-    text-align: center;
-    color: #444;
-    margin-top: 80px;
-    font-size: 15px;
-  }
+ 
+  .empty { text-align: center; color: #444; margin-top: 80px; font-size: 15px; }
   .empty .icon { font-size: 48px; margin-bottom: 12px; }
-
+ 
   .order-list { display: flex; flex-direction: column; gap: 10px; }
-
+ 
   .order-item {
-    background: #1a1a1a;
-    border: 1px solid #2a2a2a;
-    border-radius: 16px;
-    padding: 16px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    background: #1a1a1a; border: 1px solid #2a2a2a;
+    border-radius: 16px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 14px;
     animation: slideIn 0.3s ease;
   }
-
   @keyframes slideIn {
     from { opacity: 0; transform: translateY(-8px); }
     to   { opacity: 1; transform: translateY(0); }
   }
-
-  .order-item.done {
-    opacity: 0.35;
-    border-color: #1e1e1e;
+  .order-item.done { opacity: 0.35; border-color: #1e1e1e; }
+ 
+  .order-photo {
+    width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
+    border: 2px solid #f0c040; flex-shrink: 0;
   }
-
+  .order-photo-placeholder {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: #222; border: 2px solid #333;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+  }
+ 
   .order-info { flex: 1; min-width: 0; }
   .order-name { font-size: 12px; color: #888; margin-bottom: 3px; }
   .order-drink { font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  .order-time { font-size: 11px; color: #555; white-space: nowrap; }
-
+  .order-time { font-size: 11px; color: #555; margin-top: 3px; }
+ 
   .done-btn {
-    background: #f0c040;
-    color: #000;
-    border: none;
-    border-radius: 10px;
-    padding: 8px 16px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.2s;
-    flex-shrink: 0;
+    background: #f0c040; color: #000; border: none; border-radius: 10px;
+    padding: 8px 16px; font-family: 'Outfit', sans-serif; font-size: 13px;
+    font-weight: 700; cursor: pointer; white-space: nowrap;
+    transition: all 0.2s; flex-shrink: 0;
   }
-
   .done-btn:active { transform: scale(0.95); }
-
-  .done-btn.completed {
-    background: #1e1e1e;
-    color: #555;
-    cursor: default;
-  }
-
+  .done-btn.completed { background: #1e1e1e; color: #555; cursor: default; }
+ 
   .section-label {
-    font-size: 11px;
-    color: #555;
-    font-weight: 600;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    margin: 20px 0 10px;
+    font-size: 11px; color: #555; font-weight: 600;
+    letter-spacing: 0.8px; text-transform: uppercase; margin: 20px 0 10px;
   }
 </style>
 </head>
 <body>
-
+ 
 <header>
   <h1>🎉 注文一覧</h1>
   <span class="badge" id="count">0件</span>
 </header>
-
+ 
 <div id="pending-section">
   <div class="section-label">未対応</div>
   <div class="order-list" id="pending-list"></div>
 </div>
-
+ 
 <div id="done-section" style="display:none">
   <div class="section-label">完了済み</div>
   <div class="order-list" id="done-list"></div>
 </div>
-
+ 
 <div class="empty" id="empty">
   <div class="icon">🍺</div>
   <p>まだ注文がありません</p>
 </div>
-
+ 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-
+ 
   const firebaseConfig = {
     apiKey: "AIzaSyBJisPKFbwNxTYU1LxpX-5RXVsUfldmEdE",
     authDomain: "home-party-drinks.firebaseapp.com",
@@ -142,63 +110,66 @@
     messagingSenderId: "1032232778489",
     appId: "1:1032232778489:web:8c8a717d2b1cdb0b880028"
   };
-
+ 
   const app = initializeApp(firebaseConfig);
   const db = getDatabase(app);
-
+ 
   function timeAgo(ts) {
     const diff = Math.floor((Date.now() - ts) / 1000);
     if (diff < 60) return `${diff}秒前`;
     if (diff < 3600) return `${Math.floor(diff/60)}分前`;
     return `${Math.floor(diff/3600)}時間前`;
   }
-
+ 
   onValue(ref(db, 'orders'), (snapshot) => {
     const data = snapshot.val();
     const pendingList = document.getElementById('pending-list');
     const doneList = document.getElementById('done-list');
     const empty = document.getElementById('empty');
     const doneSection = document.getElementById('done-section');
-
+ 
     pendingList.innerHTML = '';
     doneList.innerHTML = '';
-
+ 
     if (!data) {
       empty.style.display = 'block';
       document.getElementById('count').textContent = '0件';
       doneSection.style.display = 'none';
       return;
     }
-
+ 
     const orders = Object.entries(data).sort((a,b) => a[1].timestamp - b[1].timestamp);
     const pending = orders.filter(([,o]) => !o.done);
     const done = orders.filter(([,o]) => o.done);
-
+ 
     empty.style.display = orders.length === 0 ? 'block' : 'none';
     document.getElementById('count').textContent = `${pending.length}件`;
     doneSection.style.display = done.length > 0 ? 'block' : 'none';
-
-    pending.forEach(([id, order]) => {
-      pendingList.appendChild(makeItem(id, order));
-    });
-    done.forEach(([id, order]) => {
-      doneList.appendChild(makeItem(id, order));
-    });
+ 
+    pending.forEach(([id, order]) => pendingList.appendChild(makeItem(id, order)));
+    done.forEach(([id, order]) => doneList.appendChild(makeItem(id, order)));
   });
-
+ 
   function makeItem(id, order) {
     const div = document.createElement('div');
     div.className = 'order-item' + (order.done ? ' done' : '');
+ 
+    const photoHTML = order.photo
+      ? `<img class="order-photo" src="${order.photo}">`
+      : `<div class="order-photo-placeholder">👤</div>`;
+ 
     div.innerHTML = `
+      ${photoHTML}
       <div class="order-info">
         <div class="order-name">${order.name}</div>
         <div class="order-drink">${order.drink}</div>
+        <div class="order-time">${timeAgo(order.timestamp)}</div>
       </div>
-      <div class="order-time">${timeAgo(order.timestamp)}</div>
       <button class="done-btn ${order.done ? 'completed' : ''}" ${order.done ? 'disabled' : ''} data-id="${id}">
         ${order.done ? '完了' : '✓ 完了'}
       </button>
     `;
+ 
     if (!order.done) {
       div.querySelector('.done-btn').addEventListener('click', () => {
         update(ref(db, `orders/${id}`), { done: true });
