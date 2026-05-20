@@ -6,9 +6,9 @@
 <title>🍹 ドリンクオーダー</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
-
+ 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
+ 
   body {
     font-family: 'Outfit', sans-serif;
     min-height: 100vh;
@@ -18,7 +18,7 @@
     justify-content: center;
     padding: 24px;
   }
-
+ 
   .card {
     background: #1a1a1a;
     border: 1px solid #2a2a2a;
@@ -28,133 +28,175 @@
     max-width: 400px;
     box-shadow: 0 40px 80px rgba(0,0,0,0.6);
   }
-
-  .emoji {
-    font-size: 48px;
-    display: block;
-    text-align: center;
-    margin-bottom: 12px;
-  }
-
-  h1 {
-    color: #fff;
-    font-size: 22px;
-    font-weight: 700;
-    text-align: center;
-    margin-bottom: 6px;
-    letter-spacing: -0.3px;
-  }
-
-  .sub {
-    color: #666;
-    font-size: 13px;
-    text-align: center;
-    margin-bottom: 36px;
-  }
-
+ 
+  .emoji { font-size: 48px; display: block; text-align: center; margin-bottom: 12px; }
+ 
+  h1 { color: #fff; font-size: 22px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+  .sub { color: #666; font-size: 13px; text-align: center; margin-bottom: 36px; }
+ 
   label {
-    display: block;
-    color: #888;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    margin-bottom: 8px;
+    display: block; color: #888; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 8px;
   }
-
-  input {
+ 
+  input[type="text"] {
+    width: 100%; background: #111; border: 1px solid #2a2a2a;
+    border-radius: 12px; padding: 14px 16px; color: #fff;
+    font-family: 'Outfit', sans-serif; font-size: 16px; outline: none;
+    transition: border-color 0.2s; margin-bottom: 20px;
+  }
+  input[type="text"]:focus { border-color: #f0c040; }
+  input[type="text"]::placeholder { color: #444; }
+ 
+  /* 写真エリア */
+  .photo-area {
+    margin-bottom: 20px;
+  }
+ 
+  .photo-preview {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 12px;
+    border: 3px solid #f0c040;
+    background: #111;
+  }
+ 
+  .photo-placeholder {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: #111;
+    border: 2px dashed #333;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px;
+    font-size: 32px;
+    cursor: pointer;
+  }
+ 
+  .photo-btn {
+    display: block;
     width: 100%;
     background: #111;
     border: 1px solid #2a2a2a;
     border-radius: 12px;
-    padding: 14px 16px;
-    color: #fff;
-    font-family: 'Outfit', sans-serif;
-    font-size: 16px;
-    outline: none;
-    transition: border-color 0.2s;
-    margin-bottom: 20px;
-  }
-
-  input:focus {
-    border-color: #f0c040;
-  }
-
-  input::placeholder { color: #444; }
-
-  button {
-    width: 100%;
-    background: #f0c040;
-    color: #000;
-    border: none;
-    border-radius: 12px;
-    padding: 16px;
-    font-family: 'Outfit', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s;
-    margin-top: 4px;
-  }
-
-  button:active { transform: scale(0.97); }
-  button:disabled { background: #333; color: #666; cursor: not-allowed; transform: none; }
-
-  .success {
-    display: none;
-    text-align: center;
-    padding: 20px 0;
-  }
-
-  .success .big { font-size: 56px; }
-  .success p { color: #aaa; margin-top: 12px; font-size: 15px; }
-  .success strong { color: #f0c040; }
-
-  .another {
-    display: none;
-    width: 100%;
-    background: transparent;
-    border: 1px solid #2a2a2a;
-    color: #888;
-    border-radius: 12px;
-    padding: 14px;
+    padding: 12px;
+    color: #aaa;
     font-family: 'Outfit', sans-serif;
     font-size: 14px;
     cursor: pointer;
-    margin-top: 16px;
+    text-align: center;
     transition: all 0.2s;
+  }
+  .photo-btn:hover { border-color: #444; color: #fff; }
+ 
+  input[type="file"] { display: none; }
+ 
+  button.submit-btn {
+    width: 100%; background: #f0c040; color: #000; border: none;
+    border-radius: 12px; padding: 16px;
+    font-family: 'Outfit', sans-serif; font-size: 16px; font-weight: 700;
+    cursor: pointer; transition: all 0.2s; margin-top: 4px;
+  }
+  button.submit-btn:active { transform: scale(0.97); }
+  button.submit-btn:disabled { background: #333; color: #666; cursor: not-allowed; transform: none; }
+ 
+  /* 登録済みユーザー表示 */
+  .user-banner {
+    display: none;
+    align-items: center;
+    gap: 14px;
+    background: #111;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+  }
+  .user-banner img {
+    width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
+    border: 2px solid #f0c040; flex-shrink: 0;
+  }
+  .user-banner .no-photo {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: #222; border: 2px solid #f0c040;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .user-banner-name { color: #fff; font-weight: 600; font-size: 15px; }
+  .user-banner-change { color: #555; font-size: 12px; cursor: pointer; margin-top: 2px; }
+  .user-banner-change:hover { color: #888; }
+ 
+  .success { display: none; text-align: center; padding: 20px 0; }
+  .success .big { font-size: 56px; }
+  .success p { color: #aaa; margin-top: 12px; font-size: 15px; }
+  .success strong { color: #f0c040; }
+ 
+  .another {
+    display: none; width: 100%; background: transparent;
+    border: 1px solid #2a2a2a; color: #888; border-radius: 12px;
+    padding: 14px; font-family: 'Outfit', sans-serif; font-size: 14px;
+    cursor: pointer; margin-top: 16px; transition: all 0.2s;
   }
   .another:hover { border-color: #444; color: #ccc; }
 </style>
 </head>
 <body>
-
 <div class="card">
-  <div id="form-section">
+ 
+  <!-- 登録済みバナー -->
+  <div class="user-banner" id="user-banner">
+    <div id="banner-photo-wrap"></div>
+    <div>
+      <div class="user-banner-name" id="banner-name"></div>
+      <div class="user-banner-change" onclick="clearUser()">別の人として登録</div>
+    </div>
+  </div>
+ 
+  <!-- 登録フォーム -->
+  <div id="register-section">
+    <span class="emoji">👤</span>
+    <h1>はじめに登録</h1>
+    <p class="sub">名前と写真を登録してね（初回だけ）</p>
+ 
+    <label>あなたの名前</label>
+    <input type="text" id="reg-name" placeholder="例：田中" autocomplete="off">
+ 
+    <label>顔写真（任意）</label>
+    <div class="photo-area">
+      <div class="photo-placeholder" id="photo-placeholder" onclick="document.getElementById('file-input').click()">📷</div>
+      <img class="photo-preview" id="photo-preview" style="display:none">
+      <input type="file" id="file-input" accept="image/*" capture="user" onchange="handlePhoto(event)">
+      <button class="photo-btn" onclick="document.getElementById('file-input').click()">📸 写真を撮る / 選ぶ</button>
+    </div>
+ 
+    <button class="submit-btn" onclick="register()">登録する</button>
+  </div>
+ 
+  <!-- 注文フォーム -->
+  <div id="order-section" style="display:none">
     <span class="emoji">🍹</span>
     <h1>ドリンクオーダー</h1>
     <p class="sub">飲みたいものを送ってね</p>
-
-    <label>あなたの名前</label>
-    <input type="text" id="name" placeholder="例：田中" autocomplete="off">
-
+ 
     <label>飲み物</label>
     <input type="text" id="drink" placeholder="例：ビール、ハイボール、ウーロン茶" autocomplete="off">
-
-    <button id="btn" onclick="submitOrder()">注文する</button>
+ 
+    <button class="submit-btn" id="order-btn" onclick="submitOrder()">注文する</button>
   </div>
-
+ 
+  <!-- 完了 -->
   <div class="success" id="success-section">
     <div class="big">✅</div>
     <p>オーダー送信しました！<br><strong id="confirm-text"></strong></p>
-    <button class="another" id="another-btn" onclick="resetForm()">もう一杯頼む</button>
+    <button class="another" id="another-btn" onclick="resetOrder()">もう一杯頼む</button>
   </div>
+ 
 </div>
-
+ 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-
+ 
   const firebaseConfig = {
     apiKey: "AIzaSyBJisPKFbwNxTYU1LxpX-5RXVsUfldmEdE",
     authDomain: "home-party-drinks.firebaseapp.com",
@@ -164,46 +206,114 @@
     messagingSenderId: "1032232778489",
     appId: "1:1032232778489:web:8c8a717d2b1cdb0b880028"
   };
-
+ 
   const app = initializeApp(firebaseConfig);
   const db = getDatabase(app);
-
+ 
+  let photoBase64 = null;
+ 
+  // 起動時：登録済みチェック
+  const saved = JSON.parse(localStorage.getItem('party_user') || 'null');
+  if (saved) {
+    showOrderSection(saved);
+  }
+ 
+  // 写真選択
+  window.handlePhoto = function(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onload = function() {
+        // リサイズ（100x100）
+        const canvas = document.createElement('canvas');
+        canvas.width = 100; canvas.height = 100;
+        const ctx = canvas.getContext('2d');
+        const size = Math.min(img.width, img.height);
+        const sx = (img.width - size) / 2;
+        const sy = (img.height - size) / 2;
+        ctx.drawImage(img, sx, sy, size, size, 0, 0, 100, 100);
+        photoBase64 = canvas.toDataURL('image/jpeg', 0.7);
+        document.getElementById('photo-preview').src = photoBase64;
+        document.getElementById('photo-preview').style.display = 'block';
+        document.getElementById('photo-placeholder').style.display = 'none';
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+ 
+  // 登録
+  window.register = function() {
+    const name = document.getElementById('reg-name').value.trim();
+    if (!name) { alert('名前を入力してください'); return; }
+    const user = { name, photo: photoBase64 || null };
+    localStorage.setItem('party_user', JSON.stringify(user));
+    showOrderSection(user);
+  };
+ 
+  function showOrderSection(user) {
+    // バナー表示
+    const banner = document.getElementById('user-banner');
+    banner.style.display = 'flex';
+    document.getElementById('banner-name').textContent = user.name;
+    const wrap = document.getElementById('banner-photo-wrap');
+    if (user.photo) {
+      wrap.innerHTML = `<img src="${user.photo}">`;
+    } else {
+      wrap.innerHTML = `<div class="no-photo">👤</div>`;
+    }
+    // フォーム切替
+    document.getElementById('register-section').style.display = 'none';
+    document.getElementById('order-section').style.display = 'block';
+    document.getElementById('success-section').style.display = 'none';
+  }
+ 
+  window.clearUser = function() {
+    localStorage.removeItem('party_user');
+    photoBase64 = null;
+    document.getElementById('user-banner').style.display = 'none';
+    document.getElementById('register-section').style.display = 'block';
+    document.getElementById('order-section').style.display = 'none';
+    document.getElementById('reg-name').value = '';
+    document.getElementById('photo-preview').style.display = 'none';
+    document.getElementById('photo-placeholder').style.display = 'flex';
+  };
+ 
+  // 注文送信
   window.submitOrder = async function() {
-    const name = document.getElementById('name').value.trim();
     const drink = document.getElementById('drink').value.trim();
-    if (!name || !drink) { alert('名前と飲み物を入力してください'); return; }
-
-    const btn = document.getElementById('btn');
-    btn.disabled = true;
-    btn.textContent = '送信中...';
-
+    if (!drink) { alert('飲み物を入力してください'); return; }
+    const user = JSON.parse(localStorage.getItem('party_user'));
+ 
+    const btn = document.getElementById('order-btn');
+    btn.disabled = true; btn.textContent = '送信中...';
+ 
     try {
       await push(ref(db, 'orders'), {
-        name,
+        name: user.name,
+        photo: user.photo || null,
         drink,
         timestamp: Date.now(),
         done: false
       });
-
-      document.getElementById('form-section').style.display = 'none';
-      const s = document.getElementById('success-section');
-      s.style.display = 'block';
-      document.getElementById('confirm-text').textContent = `${name} → ${drink}`;
+      document.getElementById('order-section').style.display = 'none';
+      document.getElementById('success-section').style.display = 'block';
+      document.getElementById('confirm-text').textContent = `${user.name} → ${drink}`;
       document.getElementById('another-btn').style.display = 'block';
     } catch(e) {
       alert('エラーが発生しました。もう一度お試しください。');
-      btn.disabled = false;
-      btn.textContent = '注文する';
+      btn.disabled = false; btn.textContent = '注文する';
     }
   };
-
-  window.resetForm = function() {
+ 
+  window.resetOrder = function() {
     document.getElementById('drink').value = '';
-    document.getElementById('form-section').style.display = 'block';
+    document.getElementById('order-section').style.display = 'block';
     document.getElementById('success-section').style.display = 'none';
-    const btn = document.getElementById('btn');
-    btn.disabled = false;
-    btn.textContent = '注文する';
+    const btn = document.getElementById('order-btn');
+    btn.disabled = false; btn.textContent = '注文する';
   };
 </script>
 </body>
